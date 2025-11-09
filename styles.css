@@ -1,0 +1,429 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #000000 0%, #001a00 50%, #000000 100%);
+    color: #CDFF4C;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 rgba(205, 255, 76, 0.2);
+    border: 2px solid rgba(205, 255, 76, 0.3);
+}
+
+.logo-section {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: rgba(205, 255, 76, 0.05);
+    border-radius: 15px;
+    border: 1px dashed rgba(205, 255, 76, 0.3);
+    min-height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    max-width: 200px;
+    max-height: 100px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(205, 255, 76, 0.5));
+}
+
+.logo-section .logo-placeholder {
+    color: rgba(205, 255, 76, 0.4);
+    font-style: italic;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(205, 255, 76, 0.8), 0 0 20px rgba(205, 255, 76, 0.5);
+    color: #CDFF4C;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+    color: #CDFF4C;
+    text-shadow: 0 0 5px rgba(205, 255, 76, 0.5);
+}
+
+.wallet-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.wallet-btn, .disconnect-btn {
+    padding: 12px 24px;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.wallet-btn {
+    background: linear-gradient(135deg, #CDFF4C 0%, #A8D83E 100%);
+    color: #000000;
+    font-weight: bold;
+}
+
+.wallet-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(205, 255, 76, 0.6);
+    background: linear-gradient(135deg, #CDFF4C 0%, #D4FF5A 100%);
+}
+
+.disconnect-btn {
+    background: rgba(205, 255, 76, 0.2);
+    color: #CDFF4C;
+    font-size: 0.9em;
+    padding: 8px 16px;
+    border: 1px solid rgba(205, 255, 76, 0.3);
+}
+
+.disconnect-btn:hover {
+    background: rgba(205, 255, 76, 0.3);
+    box-shadow: 0 0 10px rgba(205, 255, 76, 0.4);
+}
+
+.wallet-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 20px;
+    background: rgba(205, 255, 76, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(205, 255, 76, 0.2);
+}
+
+#walletAddress {
+    color: #CDFF4C;
+    text-shadow: 0 0 5px rgba(205, 255, 76, 0.5);
+}
+
+.wallet-info.hidden {
+    display: none;
+}
+
+#walletAddress {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.stat {
+    background: rgba(205, 255, 76, 0.1);
+    padding: 15px 25px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 120px;
+    border: 1px solid rgba(205, 255, 76, 0.2);
+    box-shadow: 0 0 10px rgba(205, 255, 76, 0.1);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.9em;
+    opacity: 0.8;
+    margin-bottom: 5px;
+    color: #CDFF4C;
+}
+
+.stat span:last-child {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #CDFF4C;
+    text-shadow: 0 0 10px rgba(205, 255, 76, 0.8);
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(205, 255, 76, 0.3), inset 0 0 30px rgba(205, 255, 76, 0.1);
+    background: #000000;
+    border: 2px solid rgba(205, 255, 76, 0.3);
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #0f0f1e;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.name-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 40px;
+    background: rgba(0, 0, 0, 0.95);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(205, 255, 76, 0.5);
+    box-shadow: 0 0 30px rgba(205, 255, 76, 0.5);
+    max-width: 400px;
+    width: 90%;
+}
+
+.name-input-content {
+    padding: 50px 40px;
+}
+
+.name-input-subtitle {
+    color: rgba(205, 255, 76, 0.7);
+    margin-bottom: 30px;
+    font-size: 1em;
+}
+
+.name-input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.2em;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(205, 255, 76, 0.3);
+    border-radius: 8px;
+    color: #CDFF4C;
+    text-align: center;
+    margin-bottom: 25px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.name-input:focus {
+    border-color: #CDFF4C;
+    box-shadow: 0 0 15px rgba(205, 255, 76, 0.5);
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.name-input::placeholder {
+    color: rgba(205, 255, 76, 0.4);
+}
+
+.start-btn {
+    padding: 15px 50px;
+    font-size: 1.3em;
+    background: linear-gradient(135deg, #CDFF4C 0%, #A8D83E 100%);
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    width: 100%;
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(205, 255, 76, 0.6);
+    background: linear-gradient(135deg, #D4FF5A 0%, #CDFF4C 100%);
+}
+
+.start-btn:active {
+    transform: translateY(0);
+}
+
+.overlay-content h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #CDFF4C;
+    text-shadow: 0 0 10px rgba(205, 255, 76, 0.8);
+}
+
+.overlay-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: #CDFF4C;
+}
+
+.restart-btn {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    background: linear-gradient(135deg, #CDFF4C 0%, #A8D83E 100%);
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    display: block;
+}
+
+.restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(205, 255, 76, 0.6);
+    background: linear-gradient(135deg, #D4FF5A 0%, #CDFF4C 100%);
+}
+
+.restart-btn:active {
+    transform: translateY(0);
+}
+
+.controls {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.control-info {
+    background: rgba(205, 255, 76, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(205, 255, 76, 0.2);
+}
+
+.control-info p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #CDFF4C;
+}
+
+.web3-features {
+    background: rgba(205, 255, 76, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(205, 255, 76, 0.2);
+}
+
+.web3-features h3 {
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    color: #CDFF4C;
+    text-shadow: 0 0 5px rgba(205, 255, 76, 0.5);
+}
+
+.web3-features li {
+    color: #CDFF4C;
+}
+
+.web3-features ul {
+    list-style: none;
+    padding: 0;
+}
+
+.web3-features li {
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.web3-features li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #4ade80;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .controls {
+        grid-template-columns: 1fr;
+    }
+    
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .game-stats {
+        flex-direction: column;
+    }
+    
+    .overlay-content {
+        padding: 30px 20px;
+        width: 85%;
+    }
+    
+    .name-input-content {
+        padding: 40px 20px;
+    }
+    
+    .name-input {
+        font-size: 1.1em;
+        padding: 12px 15px;
+    }
+    
+    .start-btn,
+    .restart-btn {
+        padding: 12px 30px;
+        font-size: 1.1em;
+    }
+    
+    .overlay-content h2 {
+        font-size: 2em;
+    }
+    
+    .overlay-content p {
+        font-size: 1em;
+    }
+}
+

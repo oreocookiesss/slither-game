@@ -1,0 +1,24 @@
+{
+  "name": "symbiotic-slither-web3",
+  "version": "1.0.0",
+  "description": "A Web3-enabled multiplayer slither game with symbiotic features",
+  "main": "main.js",
+  "scripts": {
+    "start": "npx http-server -p 8080 -c-1",
+    "dev": "npx http-server -p 8080 -c-1"
+  },
+  "keywords": [
+    "web3",
+    "blockchain",
+    "game",
+    "slither",
+    "multiplayer",
+    "ethereum"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
+
